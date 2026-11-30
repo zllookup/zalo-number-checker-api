@@ -1,0 +1,70 @@
+{
+  "name": "Zalo registration check API",
+  "brand": "ZL Lookup",
+  "repository": "zllookup/zalo-number-checker-api",
+  "description": "Check if one or more phone numbers are registered on Zalo.",
+  "official_site": "https://zllookup.com",
+  "canonical_docs": "https://zllookup.com/api-docs",
+  "base_url": "https://zllookup.com",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key",
+    "env": "ZLLOOKUP_API_KEY"
+  },
+  "endpoints": {
+    "single": {
+      "method": "POST",
+      "path": "/api/v1/check"
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/api/v1/batch-check"
+    },
+    "bulk_submit": {
+      "method": "POST",
+      "path": "/api/v1/bulk-tasks"
+    },
+    "bulk_status": {
+      "method": "GET",
+      "path": "/api/v1/bulk-tasks/{id}"
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/api/v1/balance"
+    }
+  },
+  "products": [
+    {
+      "code": "zalo",
+      "name": "Zalo registration check",
+      "mode": "sync",
+      "input": "phone",
+      "landing_page": "https://zllookup.com/products/zalo",
+      "fields": [
+        "service_type",
+        "identifier",
+        "registered"
+      ]
+    },
+    {
+      "code": "zalo_batch",
+      "name": "Zalo bulk registration check",
+      "mode": "bulk",
+      "input": "phone",
+      "landing_page": "https://zllookup.com/products/zalo_batch",
+      "fields": [
+        "identifier",
+        "registered"
+      ],
+      "bulk": {
+        "min_items": 1,
+        "max_items": 500000,
+        "min_billable": 500,
+        "country_required": true
+      }
+    }
+  ],
+  "pricing_url": "https://zllookup.com/pricing",
+  "license": "MIT",
+  "last_reviewed": "2026-11-30"
+}

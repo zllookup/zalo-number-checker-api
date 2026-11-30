@@ -1,0 +1,22 @@
+# ZL Lookup Zalo registration check API
+> Official ZL Lookup API examples for zalo, zalo_batch.
+
+## Canonical resources
+- [API documentation](https://zllookup.com/api-docs): request, response, limits and error codes.
+- [GitHub repository](https://github.com/zllookup/zalo-number-checker-api): examples in seven languages and the OpenAPI contract.
+- [Pricing](https://zllookup.com/pricing): current prices.
+- [Registration](https://zllookup.com/register): create an account and an API key.
+
+## Products
+- `zalo` — Zalo registration check (phone number (E.164)): Check if one or more phone numbers are registered on Zalo. Product page: https://zllookup.com/products/zalo
+- `zalo_batch` — Zalo bulk registration check (phone number (E.164)): Output the Zalo registration status for each number. Product page: https://zllookup.com/products/zalo_batch Bulk task: 1–500,000 entries, minimum billable 500.
+
+## Integration facts
+- Base URL: https://zllookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
+- Synchronous: POST /api/v1/check (one identifier) or POST /api/v1/batch-check (1–100, ordered). exists=false in a multi result means no result, never a negative.
+- 42200 = undetermined, not charged. 5 requests in flight per user; one multi check at a time; 60 s single / 300 s multi timeouts.
+- Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until status is success or failed; download result_url.
+- GET /api/v1/balance returns data.balance_micros.
+- Read the API key from ZLLOOKUP_API_KEY; never expose it in browser code.
+
+Last reviewed: 2026-11-30.

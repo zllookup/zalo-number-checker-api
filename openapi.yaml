@@ -1,0 +1,343 @@
+openapi: 3.0.3
+info:
+  title: ZL Lookup Zalo registration check API
+  version: '2026-11-30'
+  description: Official ZL Lookup contract for zalo, zalo_batch.
+  contact:
+    url: https://zllookup.com/api-docs
+servers:
+- url: https://zllookup.com
+security:
+- apiKey: []
+x-products:
+- code: zalo
+  name: Zalo registration check
+  mode: sync
+  input: phone
+  landing_page: https://zllookup.com/products/zalo
+  fields:
+  - service_type
+  - identifier
+  - registered
+- code: zalo_batch
+  name: Zalo bulk registration check
+  mode: bulk
+  input: phone
+  landing_page: https://zllookup.com/products/zalo_batch
+  fields:
+  - identifier
+  - registered
+  bulk:
+    min_items: 1
+    max_items: 500000
+    min_billable: 500
+    country_required: true
+paths:
+  /api/v1/balance:
+    get:
+      operationId: getBalance
+      summary: Read the balance in USD micros
+      responses:
+        '200':
+          description: Balance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Balance'
+        '401': &id001
+          description: Missing or invalid API key (40100)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/check:
+    post:
+      operationId: check
+      summary: Check one identifier synchronously
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - service_type
+              - identifier
+              properties:
+                service_type: &id002
+                  type: string
+                  enum:
+                  - zalo
+                identifier:
+                  type: string
+      responses:
+        '200':
+          description: Determined result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckResult'
+        '422':
+          description: Undetermined (42200), not charged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400': &id003
+          description: Invalid request (40000, 40001, 40002)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401': *id001
+        '402': &id004
+          description: Insufficient balance (40200)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429': &id005
+          description: Rate or concurrency limit (42900, 42901)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503': &id006
+          description: At capacity or maintenance (50303, 50300)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: Timed out (50400), not charged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/batch-check:
+    post:
+      operationId: batchCheck
+      summary: Check 1–100 identifiers synchronously
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - service_type
+              - identifiers
+              properties:
+                service_type: *id002
+                identifiers:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Ordered results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchResult'
+        '400': *id003
+        '401': *id001
+        '402': *id004
+        '429': *id005
+        '503': *id006
+        '504':
+          description: Timed out (50400); whole batch refunded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/bulk-tasks:
+    post:
+      operationId: createBulkTask
+      summary: Upload a file as a bulk task
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - service_type
+              - file
+              properties:
+                service_type:
+                  type: string
+                  enum:
+                  - zalo_batch
+                country:
+                  type: string
+                  description: ISO 3166-1 alpha-2; required for phone products; must precede file.
+                file:
+                  type: string
+                  format: binary
+                  description: .txt or .csv, one identifier per line, up to 20 MB.
+      responses:
+        '200':
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkTask'
+        '400': *id003
+        '401': *id001
+        '402': *id004
+        '429': *id005
+        '503': *id006
+  /api/v1/bulk-tasks/{id}:
+    get:
+      operationId: getBulkTask
+      summary: Read a bulk task; result_url appears on success
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Task
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BulkTask'
+        '401': *id001
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Error:
+      type: object
+      required:
+      - code
+      - msg
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          nullable: true
+    Balance:
+      type: object
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          properties:
+            balance_micros:
+              type: integer
+              format: int64
+    CheckResult:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 0
+        msg:
+          type: string
+        data:
+          type: object
+          properties:
+            service_type:
+              type: string
+              description: Product code `zalo`.
+            identifier: &id007
+              type: string
+              description: The phone number as submitted.
+            registered: &id008
+              type: boolean
+              description: '`true` indicates the number is registered, `false` indicates it is not.'
+    BatchResult:
+      type: object
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          properties:
+            service_type:
+              type: string
+            total:
+              type: integer
+            succeeded:
+              type: integer
+            failed:
+              type: integer
+            results:
+              type: array
+              items:
+                type: object
+                properties:
+                  identifier: *id007
+                  registered: *id008
+                  exists:
+                    type: boolean
+                    description: false means no result for this item; never a negative answer.
+    BulkTask:
+      type: object
+      properties:
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+            product:
+              type: string
+            status:
+              type: string
+              enum:
+              - processing
+              - success
+              - failed
+            country:
+              type: string
+            submitted_lines:
+              type: integer
+            total:
+              type: integer
+            invalid_cnt:
+              type: integer
+            no_code_cnt:
+              type: integer
+            other_country_cnt:
+              type: integer
+            duplicate_cnt:
+              type: integer
+            preparing:
+              type: boolean
+            success_cnt:
+              type: integer
+            failure_cnt:
+              type: integer
+            result_url:
+              type: string
+              format: uri
+            created_at:
+              type: string
+              format: date-time
