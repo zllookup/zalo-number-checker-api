@@ -6,7 +6,7 @@
 # Environment: MODE, SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
 set -euo pipefail
 
-BASE="${API_BASE_URL:-https://zllookup.com}"
+BASE="${API_BASE_URL:-https://api.zllookup.com}"
 BASE="${BASE%/}"
 KEY="${ZLLOOKUP_API_KEY:?Set ZLLOOKUP_API_KEY first.}"
 MODE="${MODE:-single}"

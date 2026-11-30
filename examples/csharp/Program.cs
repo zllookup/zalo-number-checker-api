@@ -7,7 +7,7 @@ using System.Text.Json;
 
 static string Env(string name, string fallback) => Environment.GetEnvironmentVariable(name) ?? fallback;
 
-var baseUrl = Env("API_BASE_URL", "https://zllookup.com").TrimEnd('/');
+var baseUrl = Env("API_BASE_URL", "https://api.zllookup.com").TrimEnd('/');
 var key = Env("ZLLOOKUP_API_KEY", "");
 if (key == "") { Console.Error.WriteLine("Set ZLLOOKUP_API_KEY first."); return 1; }
 var defaultService = new Dictionary<string, string> { ["single"] = "zalo", ["batch"] = "zalo", ["bulk"] = "zalo_batch" };

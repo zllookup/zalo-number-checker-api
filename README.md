@@ -3,7 +3,7 @@
 Check if one or more phone numbers are registered on Zalo. This is the official ZL Lookup example repository for synchronous single and multi checks (up to 100 numbers per request) and asynchronous bulk file tasks, with runnable clients in seven languages.
 
 - **API documentation:** https://zllookup.com/api-docs
-- **API base URL:** `https://zllookup.com`
+- **API base URL:** `https://api.zllookup.com`
 - **Authentication:** `X-API-Key` header
 - **Get an API key:** https://zllookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=zllookup_zalo-number-checker-api
 - **Pricing:** https://zllookup.com/pricing
@@ -22,7 +22,7 @@ Check if one or more phone numbers are registered on Zalo.
 ### Single check — `POST /api/v1/check`
 
 ```bash
-curl -X POST "https://zllookup.com/api/v1/check" \
+curl -X POST "https://api.zllookup.com/api/v1/check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
   -d '{ "service_type": "zalo", "identifier": "+84912345678" }'
@@ -67,7 +67,7 @@ curl -X POST "https://zllookup.com/api/v1/check" \
 Send 1–100 numbers with one `service_type`. Results keep the input order and each item is billed on its own.
 
 ```bash
-curl -X POST "https://zllookup.com/api/v1/batch-check" \
+curl -X POST "https://api.zllookup.com/api/v1/batch-check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
   -d '{ "service_type": "zalo", "identifiers": ["+84912345678", "+84912345679", "12345"] }'
@@ -124,7 +124,7 @@ When a task has billable results, at least the minimum billable count is charged
 ### Submit a task — `POST /api/v1/bulk-tasks`
 
 ```bash
-curl -X POST "https://zllookup.com/api/v1/bulk-tasks" \
+curl -X POST "https://api.zllookup.com/api/v1/bulk-tasks" \
   -H "X-API-Key: sk_your_api_key" \
   -F service_type=zalo_batch \
   -F country=US \
@@ -157,7 +157,7 @@ curl -X POST "https://zllookup.com/api/v1/bulk-tasks" \
 ### Check the task — `GET /api/v1/bulk-tasks/{id}`
 
 ```bash
-curl "https://zllookup.com/api/v1/bulk-tasks/TASK_ID" \
+curl "https://api.zllookup.com/api/v1/bulk-tasks/TASK_ID" \
   -H "X-API-Key: sk_your_api_key"
 ```
 

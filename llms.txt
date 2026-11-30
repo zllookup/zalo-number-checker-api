@@ -12,7 +12,7 @@
 - `zalo_batch` — Zalo bulk registration check (phone number (E.164)): Output the Zalo registration status for each number. Product page: https://zllookup.com/products/zalo_batch Bulk task: 1–500,000 entries, minimum billable 500.
 
 ## Integration facts
-- Base URL: https://zllookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
+- Base URL: https://api.zllookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
 - Synchronous: POST /api/v1/check (one identifier) or POST /api/v1/batch-check (1–100, ordered). exists=false in a multi result means no result, never a negative.
 - 42200 = undetermined, not charged. 5 requests in flight per user; one multi check at a time; 60 s single / 300 s multi timeouts.
 - Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until status is success or failed; download result_url.

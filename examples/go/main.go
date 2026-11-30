@@ -29,7 +29,7 @@ func env(name, fallback string) string {
 }
 
 var (
-	base = strings.TrimRight(env("API_BASE_URL", "https://zllookup.com"), "/")
+	base = strings.TrimRight(env("API_BASE_URL", "https://api.zllookup.com"), "/")
 	key  = os.Getenv("ZLLOOKUP_API_KEY")
 )
 

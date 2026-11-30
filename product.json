@@ -5,7 +5,7 @@
   "description": "Check if one or more phone numbers are registered on Zalo.",
   "official_site": "https://zllookup.com",
   "canonical_docs": "https://zllookup.com/api-docs",
-  "base_url": "https://zllookup.com",
+  "base_url": "https://api.zllookup.com",
   "auth": {
     "type": "api_key",
     "header": "X-API-Key",

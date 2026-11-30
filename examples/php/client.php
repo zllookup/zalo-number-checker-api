@@ -11,7 +11,7 @@ function env(string $name, string $fallback): string
     return $v === false ? $fallback : $v;
 }
 
-$base = rtrim(env('API_BASE_URL', 'https://zllookup.com'), '/');
+$base = rtrim(env('API_BASE_URL', 'https://api.zllookup.com'), '/');
 $key = env('ZLLOOKUP_API_KEY', '');
 $defaultService = ['single' => 'zalo', 'batch' => 'zalo', 'bulk' => 'zalo_batch'];
 $mode = env('MODE', 'single');

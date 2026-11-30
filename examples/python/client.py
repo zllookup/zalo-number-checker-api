@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-BASE = os.environ.get("API_BASE_URL", "https://zllookup.com").rstrip("/")
+BASE = os.environ.get("API_BASE_URL", "https://api.zllookup.com").rstrip("/")
 KEY = os.environ.get("ZLLOOKUP_API_KEY", "")
 MODE = os.environ.get("MODE", "single")
 DEFAULT_SERVICE = {"single": "zalo", "batch": "zalo", "bulk": "zalo_batch"}

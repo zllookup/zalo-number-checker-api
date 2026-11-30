@@ -20,7 +20,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Client {
-    static final String BASE = env("API_BASE_URL", "https://zllookup.com").replaceAll("/$", "");
+    static final String BASE = env("API_BASE_URL", "https://api.zllookup.com").replaceAll("/$", "");
     static final String KEY = env("ZLLOOKUP_API_KEY", "");
     static final Map<String, String> DEFAULT_SERVICE = Map.of("single", "zalo", "batch", "zalo", "bulk", "zalo_batch");
     static final HttpClient HTTP = HttpClient.newHttpClient();

@@ -6,7 +6,7 @@ info:
   contact:
     url: https://zllookup.com/api-docs
 servers:
-- url: https://zllookup.com
+- url: https://api.zllookup.com
 security:
 - apiKey: []
 x-products:
